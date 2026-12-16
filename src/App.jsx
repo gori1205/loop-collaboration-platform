@@ -103,7 +103,7 @@ export default function App() {
   useEffect(() => {
     if (!user || !project?.id || !getToken()) return;
 
-    const connection = io({
+    const connection = io(import.meta.env.VITE_API_URL || undefined, {
       auth: {
         token: getToken(),
       },
